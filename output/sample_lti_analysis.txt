@@ -1,0 +1,27 @@
+Analisis Kernel Convolution sebagai Sistem LTI pada Pengolahan Citra Digital
+
+Model sistem:
+Input  : citra digital f[m, n]
+Sistem : kernel konvolusi h[m, n]
+Output : g[m, n] = f[m, n] * h[m, n]
+
+Uji numerik dilakukan pada hasil konvolusi raw tanpa clipping.
+Nilai error yang mendekati 0 menunjukkan sifat linear dan shift-invariant.
+
+Kernel | Linearity MAE | Shift-Invariance MAE
+--- | ---: | ---:
+identity | 0.00000000 | 0.00000000
+ridge | 0.00003050 | 0.00000000
+edge | 0.00006522 | 0.00000000
+sharpen | 0.00004693 | 0.00000000
+box_blur | 0.00000737 | 0.00000000
+gaussian_3x3 | 0.00000770 | 0.00000000
+gaussian_5x5 | 0.00000789 | 0.00000000
+unsharp_5x5 | 0.00002066 | 0.00000000
+emboss | 0.00003375 | 0.00000000
+
+Catatan:
+- Secara teori, konvolusi dengan kernel tetap adalah sistem linear dan shift-invariant.
+- Pada implementasi citra berukuran terbatas, bagian tepi dipengaruhi padding.
+- Clipping ke rentang 0-255 dan normalisasi visual dapat membuat tahap tampilan menjadi nonlinear.
+- Karena itu, uji LTI dilakukan sebelum clipping/normalisasi.
